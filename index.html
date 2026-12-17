@@ -29,17 +29,15 @@ section{padding:16px}h2,h3,p{margin:0 0 12px}h2{font-size:21px}h3{font-size:17px
 <div id="phone"><header></header><main tabindex="0"></main><nav></nav></div>
 <div id="gallery" lang="en" hidden>
 <div class="row"><b>Competitor screenshots</b><button aria-label="Close references" onclick="references(false)">×</button></div>
-<p>App Store previews for layout comparison. These are not live ad captures. Tap an image to enlarge.</p>
-<a href="https://apps.apple.com/id/app/id1639290449" target="_blank" rel="noopener">KitaLulus ↗</a>
-<div class="pair">
-<button><img alt="KitaLulus job recommendations" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ed/0b/b6/ed0bb6c5-0df3-ec9e-00f3-e378334bfea4/_U00285.5_U0029_Appstore_Screenshots__U00282_U0029.png/392x696bb.png">Recommended jobs</button>
-<button><img alt="KitaLulus application status cards" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c1/b2/81/c1b281a1-c999-2a5f-f71f-8ded41e78b64/_U00285.5_U0029_Appstore_Screenshots__U00284_U0029.png/392x696bb.png">Application status</button>
+<p>iOS live test · 8 December 2026</p>
+<b>KitaLulus</b>
+<p>App open, search results and application confirmation.</p>
+<b>Pintarnya</b>
+<p>Search banner, job detail banner and full-screen ad after applying.</p>
+<a href="https://glints.sg.larksuite.com/docx/WHRudVcoWoIcVBxcZ3ul0BL4gVc#doxlgiXpdlUWSW36DMjzk9YD4me" target="_blank" rel="noreferrer">View both screenshots in Lark ↗</a>
+<p>Requires access to the source document.</p>
+<button class="outline" onclick="references(false)">Continue to prototype</button>
 </div>
-<a href="https://apps.apple.com/id/app/id1609902250" target="_blank" rel="noopener">Pintarnya ↗</a>
-<div class="pair">
-<button><img alt="Pintarnya home feed and job cards" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d0/1e/01/d01e01ce-a7c0-da7b-fc2c-70b163603b9a/unnamed.png/320x480bb.jpg">Home feed</button>
-<button><img alt="Pintarnya Cari Cuan offer cards" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/cd/9d/e3/cd9de319-5be7-82bf-00ef-b8ddc0af8154/unnamed__U00282_U0029.png/320x480bb.jpg">Cari Cuan offers</button>
-</div></div>
 <dialog><h3></h3><div></div><button onclick="this.parentElement.close()">Tutup</button></dialog>
 <dialog id="zoom"><img alt=""><button onclick="this.parentElement.close()">Close</button></dialog>
 <script>
@@ -88,6 +86,6 @@ refs.onclick=()=>references(gallery.hidden)
 for(const b of gallery.querySelectorAll('.pair button'))b.onclick=()=>{let img=b.querySelector('img');zoom.querySelector('img').src=img.src;zoom.querySelector('img').alt=img.alt;zoom.showModal()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')&&!gallery.hidden)references(false)})
 page=Math.max(0,slugs.indexOf(location.hash.slice(1)));render()
-if(location.search.includes('references'))references(true)
+references(true)
 </script>
 </html>

@@ -12,10 +12,36 @@ section{padding:16px}h2,h3,p{margin:0 0 12px}h2{font-size:21px}h3{font-size:17px
 .profile{padding-inline:clamp(0px,calc(50% - 150px),16px)}
 .tabs{gap:12px}.tabs .chip{order:4;position:sticky;right:-16px;background:white;box-shadow:-12px 0 8px white;border:1px solid var(--line);padding:5px 8px;margin-left:auto}
 @media(max-width:359px){.bar{gap:5px;padding-inline:10px}.bar b{font-size:15px}.job{padding-inline:12px}.salary{font-size:13px}}
+#refs{margin-top:12px;width:100%;font-size:14px}
+#gallery{width:350px;max-height:90dvh;overflow:auto;background:white;border-radius:16px;padding:20px;color:#23334b;box-shadow:0 8px 32px #23334b12}
+#gallery .row button{font-size:24px;width:32px}
+#gallery p{font-size:13px;color:#546580;margin:8px 0 18px}
+#gallery a{color:#185bbb;text-decoration:none;font-weight:bold}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 18px}
+.pair button{font-size:12px;cursor:zoom-in;align-self:start}
+.pair img{display:block;width:100%;border-radius:6px;margin-bottom:5px}
+#zoom{padding:10px;width:fit-content;max-width:96vw}
+#zoom img{display:block;max-height:78dvh;max-width:90vw;margin:auto}
+@media(max-width:1120px){#gallery{position:fixed;z-index:3;inset:0;margin:auto;max-width:96vw;height:fit-content;box-shadow:0 0 0 100vmax #14213d99}}
+@media(max-width:730px){#refs{margin:0;width:auto;white-space:nowrap;color:white;font-size:12px;padding:7px 6px;border-color:#8396ad}#jump{padding-inline:7px}select{font-size:13px}}
 </style>
 <aside lang="en"><small>GLINTS · MOBILE</small><h1>Ad preview</h1><select aria-label="Preview screen" id="screenPicker"></select><button class="primary" id="jump">Jump to ad ↓</button><p id="hint"></p></aside>
 <div id="phone"><header></header><main tabindex="0"></main><nav></nav></div>
+<div id="gallery" lang="en" hidden>
+<div class="row"><b>Competitor screenshots</b><button aria-label="Close references" onclick="references(false)">×</button></div>
+<p>App Store previews for layout comparison. These are not live ad captures. Tap an image to enlarge.</p>
+<a href="https://apps.apple.com/id/app/id1639290449" target="_blank" rel="noopener">KitaLulus ↗</a>
+<div class="pair">
+<button><img alt="KitaLulus job recommendations" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ed/0b/b6/ed0bb6c5-0df3-ec9e-00f3-e378334bfea4/_U00285.5_U0029_Appstore_Screenshots__U00282_U0029.png/392x696bb.png">Recommended jobs</button>
+<button><img alt="KitaLulus application status cards" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c1/b2/81/c1b281a1-c999-2a5f-f71f-8ded41e78b64/_U00285.5_U0029_Appstore_Screenshots__U00284_U0029.png/392x696bb.png">Application status</button>
+</div>
+<a href="https://apps.apple.com/id/app/id1609902250" target="_blank" rel="noopener">Pintarnya ↗</a>
+<div class="pair">
+<button><img alt="Pintarnya home feed and job cards" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d0/1e/01/d01e01ce-a7c0-da7b-fc2c-70b163603b9a/unnamed.png/320x480bb.jpg">Home feed</button>
+<button><img alt="Pintarnya Cari Cuan offer cards" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/cd/9d/e3/cd9de319-5be7-82bf-00ef-b8ddc0af8154/unnamed__U00282_U0029.png/320x480bb.jpg">Cari Cuan offers</button>
+</div></div>
 <dialog><h3></h3><div></div><button onclick="this.parentElement.close()">Tutup</button></dialog>
+<dialog id="zoom"><img alt=""><button onclick="this.parentElement.close()">Close</button></dialog>
 <script>
 const $=s=>document.querySelector(s),main=$('main'),head=$('header'),nav=$('nav'),picker=$('select'),jump=$('#jump'),dlg=$('dialog')
 const paths={job:'M2 6H22V21H2ZM8 6V2H16V6M2 14H22M12 12V15',pin:'M12 22S4 15 4 10A8 8 0 1 1 20 10Q20 15 12 22ZM15 10A3 3 0 1 1 9 10A3 3 0 1 1 15 10',chat:'M3 4H21V17H10L4 21V17H3ZM7 9H17M7 13H13',me:'M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7M4 21Q4 14 12 14Q20 14 20 21',search:'M17 17L22 22M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10',down:'M6 9L12 15L18 9',back:'M20 12H4L11 5M4 12L11 19',right:'M9 6L15 12L9 18',home:'M3 10L12 3L21 10V21H15V14H9V21H3Z',save:'M5 3H19V21L12 16L5 21Z',share:'M4 13V20H20V13M12 16V2L6 8M12 2L18 8',filter:'M3 6H8M12 6H21M3 17H14M18 17H21M8 4H12V8H8ZM14 15H18V19H14Z'}
@@ -55,6 +81,13 @@ async function shareLink(){try{await navigator.clipboard.writeText(location.href
 function sync(){jump.hidden=!$('.ad');$('#hint').textContent=page===5?'No ads in chat.':jump.hidden?'No eligible ad slots.':page===3?'After About Company, before similar jobs.':page===4?'Below the last menu item.':'After job 5, then every 8 jobs.'}
 jump.onclick=()=>{let slots=[...main.querySelectorAll('.ad')],mid=main.getBoundingClientRect().top+main.clientHeight/2;let a=slots.find(n=>n.getBoundingClientRect().top+125>mid+30)||slots[0];if(page===4)a=slots[0];a.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}
 picker.onchange=()=>{tab=0;query='Designer';filter=-1;go(+picker.value,0)}
+const refs=document.createElement('button'),gallery=$('#gallery'),zoom=$('#zoom')
+refs.id='refs';refs.className='outline';refs.textContent='References';refs.setAttribute('aria-controls','gallery');$('aside').append(refs)
+function references(open){gallery.hidden=!open;refs.setAttribute('aria-expanded',String(open));if(open)gallery.querySelector('button').focus();else refs.focus()}
+refs.onclick=()=>references(gallery.hidden)
+for(const b of gallery.querySelectorAll('.pair button'))b.onclick=()=>{let img=b.querySelector('img');zoom.querySelector('img').src=img.src;zoom.querySelector('img').alt=img.alt;zoom.showModal()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')&&!gallery.hidden)references(false)})
 page=Math.max(0,slugs.indexOf(location.hash.slice(1)));render()
+if(location.search.includes('references'))references(true)
 </script>
 </html>
